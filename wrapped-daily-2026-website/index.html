@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-chapter="welcome">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wrapped Daily 2026 â€” Belgian GeoGuessr Year in Review</title>
+  <meta name="description" content="Interactive Belgian GeoGuessr Wrapped Daily 2026 slideshow: personal stats, world & Belgian province maps, leaderboards, rivalries and share card." />
+
+  <!-- Fonts: Space Grotesk (Display), Plus Jakarta Sans (UI), JetBrains Mono (Stats) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet for Interactive Dark-Mode Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Belgian Black-Gold-Red Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Minimal Top Progress Bar Only -->
+  <header class="top-chrome" id="topChrome">
+    <div class="progress-track" id="progressTrack" aria-label="Slide progress"></div>
+    <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+  </header>
+
+  <!-- Main Breathing Slide Stage -->
+  <main class="stage-wrapper" id="stageWrapper">
+    <button class="nav-arrow nav-prev" id="btnPrev" aria-label="Previous slide" title="Previous slide (â†)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="slide-viewport" id="slideViewport" aria-live="polite">
+      <div class="loading-state" id="loadingState">
+        <div class="loader-ring"></div>
+        <p class="loader-title">Loading Wrapped Daily 2026â€¦</p>
+        <p class="loader-sub">Enriching countries &amp; Belgian provinces</p>
+      </div>
+    </div>
+
+    <button class="nav-arrow nav-next" id="btnNext" aria-label="Next slide" title="Next slide (â†’)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </main>
+
+  <!-- Subtle Bottom Counter & Arrow Hint -->
+  <footer class="bottom-bar" id="bottomBar">
+    <div class="slide-counter" id="slideCounter">1 / 1</div>
+    <div class="kbd-hints">
+      <span><kbd>â†</kbd> <kbd>â†’</kbd> navigate</span>
+    </div>
+  </footer>
+
+  <!-- Window-wide Drag-and-Drop JSON Overlay (for loading your real JSON anytime) -->
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-card">
+      <div class="drop-icon">ðŸ“‚</div>
+      <h2>Drop your Wrapped JSON</h2>
+      <p>Release <code>geoguessr-mega-wrapped-2026-FULL.json</code> to load all stats instantly.</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Dependencies & Modular App Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./js/config.js"></script>
+  <script src="./data/geo/world-countries.js"></script>
+  <script src="./data/geo/belgium-provinces.js"></script>
+  <script src="./data/demo-data.js"></script>
+  <script src="./js/geo-engine.js"></script>
+  <script src="./js/data-engine.js"></script>
+  <script src="./js/map-views.js"></script>
+  <script src="./js/share-card.js"></script>
+  <script src="./js/slides.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
+
