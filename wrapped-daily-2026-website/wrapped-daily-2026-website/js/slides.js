@@ -727,8 +727,21 @@
         function drawCards() {
           window.WRAPPED.MapViews.cleanupMaps();
           const isWorst = tab === 'worst';
-          const filtered = (s.points || []).filter(it => gameMode === 'all' || it.mode === gameMode);
-          const items = filtered
+          const filteredByMode = (s.points || []).filter(it => gameMode === 'all' || it.mode === gameMode);
+          const cleaned = isWorst
+            ? filteredByMode.filter(it => {
+                // Exclude timeout / no-guess rounds (0 pts at 0,0)
+                if (it.score === 0 && it.guessLat === 0 && it.guessLng === 0) return false;
+                // In Belgium category, exclude out-of-Belgium locations & deliberate far-outside-Benelux skip clicks
+                if (cat === 'belgium') {
+                  if (it.actualLat < 49.45 || it.actualLat > 51.55 || it.actualLng < 2.50 || it.actualLng > 6.45) return false;
+                  if (it.guessLat < 48.5 || it.guessLat > 53.5 || it.guessLng < 1.5 || it.guessLng > 8.0) return false;
+                }
+                return true;
+              })
+            : filteredByMode;
+          const pool = cleaned.length ? cleaned : filteredByMode;
+          const items = pool
             .slice()
             .sort((x, y) => isWorst
               ? ((x.score - y.score) || (y.distanceMeters - x.distanceMeters))

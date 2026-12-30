@@ -140,8 +140,9 @@
     const winRate = b.games > 0 ? +((b.wins / b.games) * 100).toFixed(1) : 0;
     const podiumRate = b.games > 0 ? +((b.podiums / b.games) * 100).toFixed(1) : 0;
 
-    // Top 10 worst guesses (lowest score, tie-break largest distance)
-    const worstGuesses = b.guesses
+    // Top 10 worst guesses (exclude timeout / no-guess rounds where score=0 and lat/lng=0)
+    const realGuesses = b.guesses.filter(x => !(x.score === 0 && x.guessLat === 0 && x.guessLng === 0));
+    const worstGuesses = (realGuesses.length ? realGuesses : b.guesses)
       .slice()
       .sort((x, y) => (x.score - y.score) || (y.distanceMeters - x.distanceMeters))
       .slice(0, 10);
@@ -437,7 +438,7 @@
         groupAll.rounds += 1;
       }
 
-      // Compute accurate entry scores & rankings (never trust entry.totalScore === 0!)
+      // Compute accurate entry scores & rankings (exclude 0-point full skip/creator games)
       const scoredEntries = entriesArr.map((entry, idx) => {
         const guesses = Array.isArray(entry.guesses) ? entry.guesses : [];
         let sumScore = 0;
@@ -456,7 +457,9 @@
           totalDist: sumDist,
           origRank: Number(entry.rank) || (idx + 1)
         };
-      });
+      }).filter(se => se.totalScore > 0);
+
+      if (!scoredEntries.length) continue;
 
       scoredEntries.sort((a, b) =>
         (b.totalScore - a.totalScore) ||
